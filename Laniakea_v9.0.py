@@ -712,7 +712,12 @@ class LaniakeaEntity:
             self.universe.update_memory(psi_finale)
             final_psi = psi_finale
 
-        self.daily_drive_history.append(total_drive.item())
+        if isinstance(total_drive, torch.Tensor):
+            drive_value = total_drive.item()
+        else:
+            drive_value = float(total_drive) # Convert int or float to float
+
+        self.daily_drive_history.append(drive_value)
         return full_day_thought, final_psi, None
 
     def choose_twilight_action(self, construction_site: AstralConstructionSite) -> Tuple[str, Any]:
